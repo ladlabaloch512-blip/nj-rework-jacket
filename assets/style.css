@@ -267,3 +267,88 @@ table.cart-table,table.cart-table tbody{display:block}
 .cart-table td.c-prod{flex:1 1 100%}
 .cart-table td.c-total{font-weight:bold;color:#D4AF37}
 }
+
+/* ANIMATIONS PASS (Snow Step 3) - every motion explains a change or gives feedback.
+   Transform/opacity only, 300ms or under (hero crossfade 500ms), all of it stops under
+   prefers-reduced-motion via the global rule above. No scroll reveal, no hover lifts. */
+@keyframes njFadeUp{from{opacity:.7}to{opacity:1}}
+@keyframes njFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes njDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes njCapRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes njModalIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes njBadgePop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes njHeartPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes njLineFlash{from{background:rgba(212,175,55,.35)}to{background:transparent}}
+@keyframes njImgIn{from{opacity:.3}to{opacity:1}}
+/* 16: page load - main content fades in from near-visible, never a blank screen */
+main{animation:njFadeUp .3s ease}
+/* 14: images fade in as they arrive (animation also fires for JS-rendered images); text never waits */
+img{animation:njImgIn .3s ease}
+/* 1: hero - 500ms crossfade, caption fade-rise on the active slide, animated dots */
+.slide{transition:opacity .5s ease}
+.slide.active .slide-cap-in{animation:njCapRise .45s ease}
+.slider-dots button::after{transition:background .3s,transform .3s}
+.slider-dots button.on::after{transform:scale(1.35)}
+.slider-btn{transition:background .25s,color .25s,transform .15s}
+.slider-btn:active{transform:scale(.92)}
+/* 2: sticky header gains a shadow and tightens slightly once the page scrolls */
+header.site{transition:box-shadow .3s ease}
+header.site.scrolled{box-shadow:0 10px 28px rgba(0,0,0,.55)}
+header.site .header-in{transition:padding .3s ease}
+header.site.scrolled .header-in{padding-top:6px;padding-bottom:6px}
+/* 3: search panel and nav dropdown open with a short fade-slide (drawer/overlay already slide/fade) */
+.mobile-search.open{animation:njDropIn .25s ease}
+.search-results{animation:njFadeIn .2s ease}
+.has-drop:hover .drop,.has-drop:focus-within .drop{animation:njDropIn .2s ease}
+/* 4: buttons and links - colour transitions plus press feedback */
+.btn{transition:background .25s,color .25s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.added{background:#1e1e1e;color:#D4AF37}
+.icon-btn{transition:transform .15s}
+.icon-btn:active{transform:scale(.92)}
+.text-action{transition:color .2s}
+a{transition:color .2s}
+/* 5: cart badge pops once when the count changes */
+.count-badge.pop{animation:njBadgePop .3s ease}
+/* toast used by add-to-cart, admin saves and form confirmations */
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:#D4AF37;color:#0B0B0B;font-family:Arial,sans-serif;font-weight:bold;font-size:14.5px;padding:12px 22px;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;box-shadow:0 12px 30px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* 6: wishlist heart pops on toggle */
+.wish-btn{transition:color .2s,transform .2s}
+.wish-btn.pop{animation:njHeartPop .3s ease}
+/* 7: product images - gentle zoom inside the frame on desktop hover (no card lift) */
+.card .imgwrap img{transition:opacity .3s ease,transform .3s ease}
+@media(hover:hover) and (min-width:901px){.card:hover .imgwrap img{transform:scale(1.05)}.cat-tile:hover img{transform:scale(1.04)}.gal-item:hover img{transform:scale(1.04)}}
+.cat-tile img,.gal-item img{transition:transform .3s ease}
+.gal-main{transition:opacity .2s ease}
+.gal-main.fading{opacity:0}
+/* modals (Quick View + lightbox): backdrop fades, box scales in gently */
+.modal.open{animation:njFadeIn .25s ease}
+.modal.open .modal-box{animation:njModalIn .25s ease}
+#lightbox.open img{animation:njModalIn .3s ease}
+/* 9: FAQ chevron rotates as the answer expands */
+.faq-q span{transition:transform .3s ease;display:inline-block}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+/* 10: checkout payment panel expands with a fade-slide; copy button confirms */
+.bank-box{animation:njDropIn .3s ease}
+.copy-btn{transition:background .25s,color .25s}
+.copy-btn.copied{background:#1e1e1e;color:#D4AF37}
+.receipt-name{font-family:Arial,sans-serif;font-size:13.5px;color:#b9bfae;margin:8px 0 0;animation:njFadeIn .3s ease}
+/* 11: cart row removal fades out; a changed line total flashes once */
+.cart-table tr.cart-row{transition:opacity .25s ease,transform .25s ease}
+.cart-table tr.cart-row.removing{opacity:0;transform:translateX(14px)}
+.c-total.flash{animation:njLineFlash .3s ease}
+/* 12: form fields ease into their focus state */
+select,input,textarea{transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.18);outline:none}
+/* 13: back-to-top fades and settles in (smooth scroll already site-wide) */
+.to-top{transition:opacity .3s ease,transform .3s ease;transform:translateY(8px)}
+.to-top.show{transform:translateY(0)}
+/* shop filter panel opening (fix-round component) animates instead of snapping */
+.filters-box.open .filters-fields{animation:njFadeIn .25s ease}
+/* 15: admin payment toggles become animated switches; admin sections settle in on load */
+.admin-sec{animation:njFadeUp .3s ease}
+.admin-sec input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:48px;height:26px;border-radius:13px;background:#2b2b2b;position:relative;cursor:pointer;transition:background .25s;vertical-align:middle;flex:none;padding:0;min-height:26px}
+.admin-sec input[type="checkbox"]::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#f3ead0;transition:transform .25s}
+.admin-sec input[type="checkbox"]:checked{background:#D4AF37}
+.admin-sec input[type="checkbox"]:checked::after{transform:translateX(22px);background:#0B0B0B}
