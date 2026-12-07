@@ -193,3 +193,14 @@ nav.main{display:none}.desk-search{display:none}.head-wa{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* R5 footer: wide wholesale/contact band, one-line categories, compact link row, bottom line. No equal columns. */
+footer{margin-top:0}
+.foot-band{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 48px;padding:40px 18px 26px}
+.foot-band-main{flex:2 1 340px}.foot-band-news{flex:1 1 260px}
+.foot-band h3{margin:0 0 8px}.foot-contact{font-family:Arial,Helvetica,sans-serif;line-height:1.9}
+.foot-cats{max-width:1280px;margin:auto;padding:6px 18px;border-top:1px solid #2c2c2c;display:flex;flex-wrap:wrap}
+.foot-cats a{font-family:Arial,Helvetica,sans-serif;padding:12px 14px 12px 0;margin-right:10px;min-height:44px;display:inline-flex;align-items:center}
+.foot-links{max-width:1280px;margin:auto;padding:6px 18px 14px;display:flex;flex-wrap:wrap}
+.foot-links a{font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:12px 14px 12px 0;margin-right:8px;min-height:44px;display:inline-flex;align-items:center}
+.foot-bottom{max-width:1280px;margin:auto;padding:14px 18px 26px;border-top:1px solid #2c2c2c;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-family:Arial,Helvetica,sans-serif;font-size:14px}
