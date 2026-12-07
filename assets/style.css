@@ -241,8 +241,10 @@ footer{margin-top:0}
 /* 09: quick view close stays reachable; tall modal image capped on small screens */
 .modal-close{position:sticky;top:8px;float:right}
 @media(max-width:640px){.modal-box .gal-main{max-height:38vh}}
-/* 10: card category label one line so prices and buttons align across a row */
-.card-cat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 10: card category label one line so prices and buttons align across a row (min-width:0 lets the ellipsis engage instead of stretching the grid track) */
+.card{min-width:0}
+.card-body{min-width:0}
+.card-cat{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 11: footer band links get full tap height; brand link keeps 44px at 400px and below */
 .band-links a{display:inline-block;padding:11px 8px 11px 2px;min-height:44px}
 @media(max-width:400px){.brand{min-height:44px}}
@@ -251,8 +253,9 @@ footer{margin-top:0}
 .slide:not(.active) .slide-cap{opacity:0;transition:none}
 /* 15: gallery scans two per row on mobile */
 @media(max-width:640px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.gallery-strip img,.gal-item img{height:150px}}
-/* 16: tablet header (901-1150px) shows the desktop search centred in the band */
-@media(min-width:901px) and (max-width:1150px){.desk-search{display:flex;width:200px}.mob-search-toggle{display:none}}
+/* 16: tablet header (641-1150px) shows the desktop search in the band instead of empty space */
+@media(min-width:641px) and (max-width:1150px){.desk-search{display:flex;width:170px}.mob-search-toggle{display:none}}
+@media(min-width:801px) and (max-width:1150px){.desk-search{width:200px}}
 /* 03: cart rows become stacked blocks on mobile - everything visible, no sideways scroll */
 @media(max-width:640px){
 .cart-scroll{overflow-x:visible}
