@@ -352,3 +352,94 @@ select:focus,input:focus,textarea:focus{border-color:#D4AF37;box-shadow:0 0 0 3p
 .admin-sec input[type="checkbox"]::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#f3ead0;transition:transform .25s}
 .admin-sec input[type="checkbox"]:checked{background:#D4AF37}
 .admin-sec input[type="checkbox"]:checked::after{transform:translateX(22px);background:#0B0B0B}
+
+/* ANIMATIONS ROUND 2 (Snow: maximum coverage) - every remaining abrupt spot smoothed.
+   Same hard lines: transform/opacity only, 300ms or under (hero-level 500ms, Ken Burns
+   is a hero effect), content never hidden - entrance states start at opacity .85 with a
+   small rise, elements carry no hidden state without JS, and the global reduced-motion
+   rule above switches all of it off. */
+@keyframes njPulseRing{0%{opacity:.65;transform:scale(1)}70%{opacity:0;transform:scale(1.22)}100%{opacity:0;transform:scale(1.22)}}
+@keyframes njKenBurns{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes njFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes njModalOut{from{opacity:1;transform:scale(1) translateY(0)}to{opacity:0;transform:scale(.97) translateY(6px)}}
+@keyframes njTotalFlash{0%{color:#fff;transform:scale(1.04)}100%{color:#D4AF37;transform:scale(1)}}
+/* R2-1: section entrance - sections and grids fade-rise as they enter the viewport.
+   The .rv start state is only ever added by JS, so no-JS pages are fully visible. */
+.rv{opacity:.85;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv .card,.rv .cat-tile,.rv .step,.rv .gal-item{opacity:.85;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.rv.in .card,.rv.in .cat-tile,.rv.in .step,.rv.in .gal-item{opacity:1;transform:translateY(0)}
+.rv.in .card:nth-child(2),.rv.in .cat-tile:nth-child(2),.rv.in .step:nth-child(2),.rv.in .gal-item:nth-child(2){transition-delay:.05s}
+.rv.in .card:nth-child(3),.rv.in .cat-tile:nth-child(3),.rv.in .step:nth-child(3),.rv.in .gal-item:nth-child(3){transition-delay:.1s}
+.rv.in .card:nth-child(4),.rv.in .cat-tile:nth-child(4),.rv.in .step:nth-child(4),.rv.in .gal-item:nth-child(4){transition-delay:.15s}
+.rv.in .card:nth-child(n+5),.rv.in .cat-tile:nth-child(n+5),.rv.in .step:nth-child(n+5),.rv.in .gal-item:nth-child(n+5){transition-delay:.2s}
+.rv.grid,.rv.grid4,.rv.grid2,.rv.steps,.rv.gallery-strip{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rv,.rv .card,.rv .cat-tile,.rv .step,.rv .gal-item{opacity:1!important;transform:none!important}}
+/* R2-2: card and tile hover deepens; card names and tile arrows respond */
+@media(hover:hover) and (min-width:901px){.card:hover .imgwrap img{transform:scale(1.08)}.cat-tile:hover img,.gal-item:hover img{transform:scale(1.07)}}
+.card-name a{transition:color .2s}
+.card-name a:hover{color:#D4AF37}
+.cat-tile .tile-cap p::after{content:'\2192';display:inline-block;margin-left:7px;transition:transform .25s ease}
+.cat-tile:hover .tile-cap p::after{transform:translateX(4px)}
+/* R2-3: CTA shine sweep on hover (desktop) + slider arrow nudge */
+.btn{position:relative;overflow:hidden}
+@media(hover:hover){.btn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-160%) skewX(-18deg);transition:transform .3s ease;pointer-events:none}.btn:hover::after{transform:translateX(320%) skewX(-18deg)}}
+.slider-btn.prev:hover{transform:translateX(-3px)}
+.slider-btn.next:hover{transform:translateX(3px)}
+.slider-btn.prev:active,.slider-btn.next:active{transform:scale(.92)}
+/* R2-4: nav underline grows in; brand mark answers hover */
+nav.main a{position:relative}
+nav.main a:hover{border-color:transparent}
+nav.main a::after{content:'';position:absolute;left:4px;right:4px;bottom:5px;height:2px;background:#D4AF37;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+.drop a::after{left:14px;right:14px;bottom:3px}
+.brand img{transition:transform .3s ease}
+.brand:hover img{transform:scale(1.07)}
+.brand b{transition:color .25s}
+.brand:hover b{color:#e8cc5e}
+/* R2-5: WhatsApp float breathes a soft pulse ring every few seconds */
+.float-wa::after{content:'';position:absolute;inset:0;border:2px solid rgba(212,175,55,.75);opacity:0;pointer-events:none;animation:njPulseRing 3.2s ease-out infinite}
+/* R2-6: hero image drifts very slowly (Ken Burns) on the active slide */
+.slide.active img{animation:njKenBurns 6s ease-in-out infinite alternate}
+/* R2-7: gallery captions lift on hover (desktop); lightbox arrows fade in */
+.gal-cap{transition:transform .25s ease,opacity .25s ease}
+@media(hover:hover) and (min-width:901px){.gal-cap{transform:translateY(4px);opacity:.94}.gal-item:hover .gal-cap,.gallery-strip a:hover .gal-cap{transform:translateY(0);opacity:1}}
+.lb-btn{display:none;position:fixed;top:50%;transform:translateY(-50%);z-index:130;background:rgba(11,11,11,.55);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.lb-btn:hover{background:rgba(11,11,11,.85);color:#D4AF37}
+.lb-btn.prev{left:14px}.lb-btn.next{right:14px}
+#lightbox.has-nav .lb-btn{display:flex}
+#lightbox.open .lb-btn{animation:njFadeIn .3s ease .1s both}
+#lightbox-img{transition:opacity .18s ease}
+#lightbox-img.fading{opacity:0}
+/* R2-8: footer and breadcrumb links grow a gold underline; scroll progress bar up top */
+.foot-cats a,.foot-links a,.crumbs a{position:relative}
+.foot-cats a::after,.foot-links a::after,.crumbs a::after{content:'';position:absolute;left:0;right:14px;bottom:6px;height:2px;background:#D4AF37;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.crumbs a::after{right:2px;bottom:9px}
+.foot-cats a:hover::after,.foot-links a:hover::after,.crumbs a:hover::after{transform:scaleX(1)}
+#scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#D4AF37;transform:scaleX(0);transform-origin:left;z-index:200;pointer-events:none}
+/* R2-9: table rows answer hover; admin rows and notices fade in on every render */
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:rgba(212,175,55,.06)}
+.admin-sec tbody tr{animation:njFadeIn .25s ease}
+.admin-sec .notice{animation:njFadeUp .3s ease}
+.admin-sec.flash{animation:njLineFlash .35s ease}
+/* R2-10: selects, radios and checkboxes ease their state changes; payment rows wash gold when chosen */
+input[type="radio"],input[type="checkbox"]{accent-color:#D4AF37;transition:transform .15s ease}
+input[type="radio"]:active,input[type="checkbox"]:active{transform:scale(.88)}
+.pay-opt{transition:background .25s ease}
+.pay-opt:has(input:checked){background:rgba(212,175,55,.05)}
+/* R2-11: cart grand total flashes on quantity change (line totals already flash) */
+#cart-total h3{display:inline-block;transform-origin:left center}
+#cart-total h3.flash{animation:njTotalFlash .35s ease}
+/* R2-12: empty states and success messages arrive gently instead of snapping in */
+.empty{animation:njFadeUp .3s ease}
+.success,#home-news-msg,[data-news-msg]{animation:njDropIn .3s ease}
+.search-results a{transition:background .2s,padding-left .2s}
+.search-results a:hover{padding-left:14px}
+.mob-search-toggle svg{transition:transform .25s ease,stroke .25s ease}
+.mob-search-toggle.open svg{transform:rotate(90deg);stroke:#D4AF37}
+/* R2-14: drawer category lists and modals close smoothly too */
+.drawer details[open ] a.dlink{animation:njFadeIn .25s ease}
+.modal.closing{animation:njFadeOut .18s ease forwards}
+.modal.closing .modal-box{animation:njModalOut .18s ease forwards}
+.thumbs img{transition:opacity .25s,box-shadow .25s}

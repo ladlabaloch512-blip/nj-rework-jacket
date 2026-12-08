@@ -17,15 +17,16 @@ function render(){
  const news=JSON.parse(localStorage.getItem(NEWS_KEY)||'[]');if($('news-list'))$('news-list').innerHTML=news.length?news.map(n=>`<div class="notice">${n.email}, ${new Date(n.date).toLocaleString()}</div>`).join(''):'<p>No newsletter signups yet.</p>';
 }
 window.setStatus=(i,v)=>{const enqs=JSON.parse(localStorage.getItem(ENQ_KEY)||'[]');if(enqs[i]){enqs[i].status=v;localStorage.setItem(ENQ_KEY,JSON.stringify(enqs));notify('Order status updated to '+v)}};
-window.editP=i=>{const p=state.products[i];$('p-idx').value=i;$('p-name').value=p.name;$('p-sku').value=p.sku||'';$('p-category').value=p.category;$('p-price').value=p.price;$('p-stock').value=p.stock;$('p-color').value=p.color;$('p-material').value=p.material||'Canvas';$('p-sizes').value=p.sizes.join(',');$('p-desc').value=p.description;$('p-img').value=(p.images||[])[0]||'';$('p-img2').value=(p.images||[])[1]||'';$('p-img3').value=(p.images||[])[2]||'';$('p-new').checked=!!p.isNew;$('p-feat').checked=!!p.isFeatured;window.scrollTo(0,$('product-form').offsetTop-80)};
+const flashSec=id=>{const f=$(id);if(!f)return;const sec=f.closest('.admin-sec');if(sec){sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash')}};
+window.editP=i=>{flashSec('product-form');const p=state.products[i];$('p-idx').value=i;$('p-name').value=p.name;$('p-sku').value=p.sku||'';$('p-category').value=p.category;$('p-price').value=p.price;$('p-stock').value=p.stock;$('p-color').value=p.color;$('p-material').value=p.material||'Canvas';$('p-sizes').value=p.sizes.join(',');$('p-desc').value=p.description;$('p-img').value=(p.images||[])[0]||'';$('p-img2').value=(p.images||[])[1]||'';$('p-img3').value=(p.images||[])[2]||'';$('p-new').checked=!!p.isNew;$('p-feat').checked=!!p.isFeatured;window.scrollTo(0,$('product-form').offsetTop-80)};
 window.delP=i=>{if(confirm('Delete this product?')){state.products.splice(i,1);saveState(state);STATE=state;render()}};
-window.editC=i=>{const c=state.categories[i];$('c-idx').value=i;$('c-name').value=c.name;$('c-slug').value=c.slug;$('c-desc').value=c.description;$('c-img').value=c.image||'';$('c-banner').value=c.banner||''};
+window.editC=i=>{flashSec('category-form');const c=state.categories[i];$('c-idx').value=i;$('c-name').value=c.name;$('c-slug').value=c.slug;$('c-desc').value=c.description;$('c-img').value=c.image||'';$('c-banner').value=c.banner||''};
 window.delC=i=>{if(confirm('Delete this category? Products in it will keep the old category slug.')){state.categories.splice(i,1);saveState(state);STATE=state;render()}};
-window.editS=i=>{const s=state.slides[i];$('sl-idx').value=i;$('sl-img').value=s.image;$('sl-head').value=s.headline;$('sl-line').value=s.line;$('sl-cta').value=s.ctaText;$('sl-link').value=s.ctaLink};
+window.editS=i=>{flashSec('slide-form');const s=state.slides[i];$('sl-idx').value=i;$('sl-img').value=s.image;$('sl-head').value=s.headline;$('sl-line').value=s.line;$('sl-cta').value=s.ctaText;$('sl-link').value=s.ctaLink};
 window.delS=i=>{if(confirm('Delete this slide?')){state.slides.splice(i,1);saveState(state);STATE=state;render()}};
-window.editG=i=>{const g=state.gallery[i];$('g-idx').value=i;$('g-img').value=g.image;$('g-cap').value=g.caption;$('g-cat').value=g.category||'';$('g-prod').value=g.product||''};
+window.editG=i=>{flashSec('gallery-form');const g=state.gallery[i];$('g-idx').value=i;$('g-img').value=g.image;$('g-cap').value=g.caption;$('g-cat').value=g.category||'';$('g-prod').value=g.product||''};
 window.delG=i=>{if(confirm('Delete this gallery item?')){state.gallery.splice(i,1);saveState(state);STATE=state;render()}};
-window.editF=i=>{const f=state.faqs[i];$('f-idx').value=i;$('f-q').value=f.q;$('f-a').value=f.a};
+window.editF=i=>{flashSec('faq-form');const f=state.faqs[i];$('f-idx').value=i;$('f-q').value=f.q;$('f-a').value=f.a};
 window.delF=i=>{if(confirm('Delete this FAQ?')){state.faqs.splice(i,1);saveState(state);STATE=state;render()}};
 function fileToField(inputId,fieldId){const el=$(inputId);if(!el)return;el.addEventListener('change',()=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(fieldId).value=r.result};r.readAsDataURL(f)})}
 fileToField('p-file','p-img');fileToField('sl-file','sl-img');fileToField('c-file','c-img');fileToField('g-file','g-img');
