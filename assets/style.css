@@ -188,12 +188,6 @@ nav.main{display:none}.desk-search{display:none}.head-wa{display:none}
 }
 @media(max-width:400px){.brand{gap:5px}.brand img{width:30px;height:30px}.brand b{font-size:12px;letter-spacing:0}.icon-btn{width:44px;height:44px}.header-in{padding:9px 6px;gap:2px}}
 
-/* AI Slop Rules v1, rule 60: reduced motion respected - non-essential animation stops, all content and the slider stay fully usable */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
 /* R5 footer: wide wholesale/contact band, one-line categories, compact link row, bottom line. No equal columns. */
 footer{margin-top:0}
 .foot-band{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 48px;padding:40px 18px 26px}
@@ -269,8 +263,7 @@ table.cart-table,table.cart-table tbody{display:block}
 }
 
 /* ANIMATIONS PASS (Snow Step 3) - every motion explains a change or gives feedback.
-   Transform/opacity only, 300ms or under (hero crossfade 500ms), all of it stops under
-   prefers-reduced-motion via the global rule above. No scroll reveal, no hover lifts. */
+   Transform/opacity only, 300ms or under (hero crossfade 500ms). No scroll reveal, no hover lifts. */
 @keyframes njFadeUp{from{opacity:.7}to{opacity:1}}
 @keyframes njFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes njDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
@@ -356,8 +349,7 @@ select:focus,input:focus,textarea:focus{border-color:#D4AF37;box-shadow:0 0 0 3p
 /* ANIMATIONS ROUND 2 (Snow: maximum coverage) - every remaining abrupt spot smoothed.
    Same hard lines: transform/opacity only, 300ms or under (hero-level 500ms, Ken Burns
    is a hero effect), content never hidden - entrance states start at opacity .85 with a
-   small rise, elements carry no hidden state without JS, and the global reduced-motion
-   rule above switches all of it off. */
+   small rise, elements carry no hidden state without JS. */
 @keyframes njPulseRing{0%{opacity:.65;transform:scale(1)}70%{opacity:0;transform:scale(1.22)}100%{opacity:0;transform:scale(1.22)}}
 @keyframes njKenBurns{from{transform:scale(1)}to{transform:scale(1.06)}}
 @keyframes njFadeOut{from{opacity:1}to{opacity:0}}
@@ -374,7 +366,6 @@ select:focus,input:focus,textarea:focus{border-color:#D4AF37;box-shadow:0 0 0 3p
 .rv.in .card:nth-child(4),.rv.in .cat-tile:nth-child(4),.rv.in .step:nth-child(4),.rv.in .gal-item:nth-child(4){transition-delay:.15s}
 .rv.in .card:nth-child(n+5),.rv.in .cat-tile:nth-child(n+5),.rv.in .step:nth-child(n+5),.rv.in .gal-item:nth-child(n+5){transition-delay:.2s}
 .rv.grid,.rv.grid4,.rv.grid2,.rv.steps,.rv.gallery-strip{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.rv,.rv .card,.rv .cat-tile,.rv .step,.rv .gal-item{opacity:1!important;transform:none!important}}
 /* R2-2: card and tile hover deepens; card names and tile arrows respond */
 @media(hover:hover) and (min-width:901px){.card:hover .imgwrap img{transform:scale(1.08)}.cat-tile:hover img,.gal-item:hover img{transform:scale(1.07)}}
 .card-name a{transition:color .2s}
